@@ -1,0 +1,21 @@
+package com.mylikesystem.mylikesystem.common;
+
+import com.fasterxml.jackson.databind.ser.Serializers;
+
+/**
+ * 返回工具类
+ */
+public class ResultUtils {
+
+    public static<T> BaseResponse<T> success(T data){
+        return new BaseResponse<>(20000, data,"ok");
+    }
+
+    public static BaseResponse<?> error(ErrorCode errorCode, String message){
+        return new BaseResponse<>(errorCode.getCode(),null, message);
+    }
+
+    public static BaseResponse<?> error(ErrorCode errorCode){
+        return new BaseResponse<>(errorCode);
+    }
+}
